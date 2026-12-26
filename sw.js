@@ -1,0 +1,4 @@
+const C='yenfa-1',A=["./", "alexandria-arabic-wght-normal.woff2", "alexandria-latin-ext-wght-normal.woff2", "alexandria-latin-wght-normal.woff2", "apple-touch-icon.png", "baloo-bhaijaan-2-arabic-wght-normal.woff2", "baloo-bhaijaan-2-latin-wght-normal.woff2", "favicon.png", "icon-192.png", "icon-512.png", "manifest.webmanifest"];
+addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>skipWaiting())));
+addEventListener('activate',e=>e.waitUntil(clients.claim()));
+addEventListener('fetch',e=>{const r=e.request;if(r.method!='GET'||new URL(r.url).origin!=location.origin)return;e.respondWith(fetch(r).then(x=>{if(x.ok&&!x.redirected){const y=x.clone();caches.open(C).then(c=>c.put(r,y))}return x}).catch(()=>caches.match(r,{ignoreSearch:true}).then(x=>x||(r.mode=='navigate'?caches.match('./'):Response.error()))))});
